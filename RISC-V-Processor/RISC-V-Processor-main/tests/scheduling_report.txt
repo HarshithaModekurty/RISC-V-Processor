@@ -1,0 +1,8 @@
+Branch at line 4:     beq x1, x2, exit
+  Filled with:     addi x3, x3, 1
+  Reason: Moved instruction into delay slot.
+
+Branch at line 8:     jal  x0, loop
+  Filled with: nop
+  Reason: No safe instruction found; inserted nop.
+

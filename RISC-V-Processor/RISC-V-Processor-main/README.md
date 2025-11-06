@@ -1,65 +1,44 @@
-# 🚀 RISC-V Processor in Verilog
+# RISC-V Delayed Branch Project
 
-## 📚 **Project Overview**
-This project implements a **5-stage RISC-V processor** in Verilog, designed with modular components for instruction execution, memory management, and data processing. The processor supports **R-type, I-type, S-type, and B-type instructions**, along with basic ALU operations and memory access.
+This repository extends the original single-cycle RISC-V design with collateral for a course project on delayed branches with automatic delay-slot filling. It now contains:
 
----
+- Verilog RTL stubs for the processor core.
+- A host-side scheduler that reorders independent instructions into branch delay slots.
+- A five-stage pipeline simulator to visualise how the scheduled program flows.
+- Documentation and test assembly files for demonstrating manual versus automatic scheduling.
 
-## ⚙️ **Architecture**
+## Quick Start
 
-The RISC-V processor consists of the following modules:
-- **Program Counter (PC)**: Handles instruction addressing with increment and reset functionality.
-- **Instruction Memory**: 64-word memory storing 32-bit instructions.
-- **Register File**: Contains 32 registers, each 32 bits wide, for storing intermediate values.
-- **ALU (Arithmetic Logic Unit)**: Performs bitwise AND, OR, addition, subtraction, and comparison operations.
-- **ALU Control**: Decodes the function codes (`func3`, `func7`) and generates ALU control signals.
-- **Data Memory**: 64-word memory for load and store operations.
-- **Control Unit**: Generates control signals for memory access, register operations, and ALU selection.
+1. **Build the scheduler**
 
----
+   ```bash
+   cd scheduler
+   mkdir -p build
+   c++ -std=c++17 -O2 -Wall -Wextra -o build/delay_slot_scheduler delay_slot_scheduler.cpp
+   ```
 
-## 🛠️ **Features**
-- **5-stage pipelined architecture:** Instruction Fetch (IF), Decode (ID), Execute (EX), Memory (MEM), and Write Back (WB).
-- **32-bit data path** with support for RISC-V base integer instruction set (RV32I).
-- **Data memory and instruction memory** with 64 words of 32-bit width.
-- **Modular Verilog design** with reusable and scalable components.
-- **Synchronous memory read/write operations** with word-aligned addressing.
+2. **Run automatic scheduling**
 
----
+   ```bash
+   ../scripts/run_scheduler.sh ../tests/test_program_unscheduled.S ../tests/test_program_auto.S ../tests/report.txt
+   ```
 
-## 💾 **File Structure**
-```
-/src  
- ├── ALU.v                  # Arithmetic Logic Unit  
- ├── ALUControl.v           # ALU Control Logic  
- ├── Control_Unit.v         # Main Control Unit  
- ├── Data_Memory.v          # 64-word Data Memory  
- ├── Instruction_Memory.v   # 64-word Instruction Memory  
- ├── Program_Counter.v      # Program Counter  
- ├── Register_File.v        # 32-register file (32-bit each)  
- ├── RISCV_TOP.v            # Top-level RISC-V processor integration  
- └── README.md              # Project documentation  
-```
+3. **Simulate the pipeline**
 
----
+   ```bash
+   cd ../sim
+   c++ -std=c++17 -O2 -Wall -Wextra -o pipeline_sim pipeline_sim.cpp
+   ./pipeline_sim ../tests/test_program_auto.S 30
+   ```
 
-## 🚦 **Usage Instructions**
-1. **Clone the repository**
-```bash
-git clone <repository_url>
-cd riscv-processor
-```
+4. **Compare against manual scheduling** – Inspect `tests/test_program_manual.S` alongside the generated file.
 
-2. **Simulation and Testing**
-- Open the project in **Xilinx Vivado/ModelSim/Quartus**.  
-- Run the simulation and verify the instruction execution.  
-- Modify testbenches to validate different instruction sets.  
+## Project Steps
 
----
+The detailed breakdown lives in `docs/DelayedBranchProject.md` and walks you through the requirements, hardware updates, and evaluation approach.
 
-## 📈 **Future Improvements**
-- Add support for **floating-point operations**.  
-- Implement **hazard detection and forwarding units** for pipelining.  
-- Expand instruction set support (RV64I, RV32M extensions).  
+## Notes
 
----
+- The Verilog files (`RISCV_TOP.v`, `Instruction_Memory.v`, etc.) remain the baseline provided by the course kit. You can evolve them by following the guide.
+- The simulator and scheduler are designed to be lightweight and require only a standard C++17 compiler.
+
