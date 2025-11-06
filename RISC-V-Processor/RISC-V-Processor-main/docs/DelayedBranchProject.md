@@ -38,7 +38,9 @@ RISC-V-Processor-main/
 
 1. Use the C++ scheduler to pre-process assembly before loading it into instruction memory.
 2. Load the scheduled assembly into the Verilog `Instruction_Memory` for simulation.
-3. Run the C++ pipeline simulator with the same assembly to confirm matching behaviour.
+3. Run the C++ pipeline simulator with the same assembly to confirm matching behaviour. The
+   helper script `scripts/run_pipeline_suite.sh` builds the tools and collects traces for the
+   unscheduled, scheduled, and manual reference programs in one go.
 4. Compare against a manually scheduled assembly to demonstrate equivalence.
 
 ## 5. Future Work Ideas

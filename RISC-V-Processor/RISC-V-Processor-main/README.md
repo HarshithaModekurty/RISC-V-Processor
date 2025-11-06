@@ -31,7 +31,12 @@ This repository extends the original single-cycle RISC-V design with collateral 
    ./pipeline_sim ../tests/test_program_auto.S 30
    ```
 
-4. **Compare against manual scheduling** – Inspect `tests/test_program_manual.S` alongside the generated file.
+4. **Capture full traces** – From the repository root, run `./scripts/run_pipeline_suite.sh`
+   to build the tools and dump cycle-by-cycle traces for the unscheduled, scheduled,
+   and manually tuned assembly.  The text reports land in `reports/` and make for a
+   compelling appendix in your project submission.
+
+5. **Compare against manual scheduling** – Inspect `tests/test_program_manual.S` alongside the generated file.
 
 ## Project Steps
 
